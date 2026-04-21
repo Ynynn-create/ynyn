@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>LinguaEd — BSEd English</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --ink: #1a1410;
+  --parchment: #f5f0e8;
+  --gold: #c9a84c;
+  --gold-light: #e8d5a3;
+  --crimson: #8b2635;
+  --sage: #4a6741;
+  --navy: #1e2d4a;
+  --warm-gray: #6b6057;
+  --card-bg: #fefcf8;
+  --border: rgba(201,168,76,0.25);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body {
+  font-family:'Outfit',sans-serif;
+  background:var(--parchment);
+  color:var(--ink);
+  min-height:100vh;
+}
+
+/* ═══ SCROLLBAR ═══ */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--parchment)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+
+/* ═══ NAV ═══ */
+nav {
+  position:sticky;top:0;z-index:200;
+  background:var(--ink);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 3rem;
+  height:60px;
+  border-bottom:2px solid var(--gold);
+}
+.nav-brand {
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.5rem;font-weight:700;
+  color:var(--gold);
+  letter-spacing:0.05em;
+}
+.nav-brand span{color:var(--parchment);font-weight:400;font-style:italic}
+.nav-tabs {
+  display:flex;gap:0;
+  background:rgba(255,255,255,0.05);
+  border-radius:6px;overflow:hidden;
+  border:1px solid rgba(201,168,76,0.2);
+}
+.nav-tab {
+  padding:0.5rem 1.2rem;
+  font-size:0.8rem;font-weight:500;
+  letter-spacing:0.08em;text-transform:uppercase;
+  color:rgba(245,240,232,0.5);
+  cursor:pointer;
+  border:none;background:none;
+  transition:all 0.2s;
+  border-right:1px solid rgba(201,168,76,0.15);
+}
+.nav-tab:last-child{border-right:none}
+.nav-tab:hover,.nav-tab.active{
+  background:var(--gold);
+  color:var(--ink);
+}
+.nav-badge {
+  background:var(--crimson);
+  color:#fff;
+  font-size:0.65rem;font-weight:600;
+  padding:0.15rem 0.4rem;
+  border-radius:100px;
+  margin-left:0.35rem;
+  vertical-align:middle;
+}
+
+/* ═══ HERO BANNER ═══ */
+.hero {
+  background:var(--ink);
+  color:var(--parchment);
+  padding:4rem 3rem 3rem;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before {
+  content:'';
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 80% at 80% 50%, rgba(201,168,76,0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 20% 80%, rgba(139,38,53,0.1) 0%, transparent 70%);
+}
+.hero-inner{position:relative;z-index:1;max-width:700px}
+.hero-tag {
+  display:inline-block;
+  font-size:0.7rem;font-weight:600;
+  letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--gold);
+  border:1px solid rgba(201,168,76,0.4);
+  padding:0.3rem 0.75rem;
+  border-radius:3px;
+  margin-bottom:1.25rem;
+}
+.hero h1 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.2rem,5vw,3.8rem);
+  font-weight:700;
+  line-height:1.1;
+  margin-bottom:1rem;
+}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero p{
+  font-size:1rem;font-weight:300;
+  line-height:1.75;
+  color:rgba(245,240,232,0.7);
+  max-width:550px;
+  margin-bottom:2rem;
+}
+.hero-pills{display:flex;gap:0.6rem;flex-wrap:wrap}
+.pill {
+  padding:0.4rem 1rem;
+  border-radius:100px;
+  font-size:0.78rem;font-weight:500;
+  border:1px solid rgba(201,168,76,0.3);
+  color:var(--gold-light);
+  background:rgba(201,168,76,0.08);
+}
+
+/* ═══ PROGRESS BAR ═══ */
+.progress-strip {
+  background:rgba(201,168,76,0.1);
+  border-bottom:1px solid var(--border);
+  padding:0.75rem 3rem;
+  display:flex;align-items:center;gap:2rem;
+  font-size:0.8rem;color:var(--warm-gray);
+}
+.xp-bar-wrap{flex:1;max-width:200px;background:rgba(0,0,0,0.1);border-radius:100px;height:6px}
+.xp-bar{height:6px;border-radius:100px;background:linear-gradient(90deg,var(--gold),var(--crimson));width:35%;transition:width 0.5s}
+.xp-label{font-weight:600;color:var(--gold);font-size:0.85rem}
+
+/* ═══ MAIN LAYOUT ═══ */
+main{max-width:1100px;margin:0 auto;padding:2.5rem 2rem}
+
+/* ═══ SECTION PAGES ═══ */
+.page{display:none}
+.page.active{display:block}
+
+/* ═══ MODULE CARDS (Lessons page) ═══ */
+.modules-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:1.25rem;
+}
+.module-card {
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:1.75rem;
+  cursor:pointer;
+  transition:transform 0.2s,box-shadow 0.2s,border-color 0.2s;
+  position:relative;overflow:hidden;
+}
+.module-card::before {
+  content:'';
+  position:absolute;top:0;left:0;right:0;height:3px;
+}
+.module-card.gold::before{background:linear-gradient(90deg,var(--gold),#f0d070)}
+.module-card.crimson::before{background:linear-gradient(90deg,var(--crimson),#c0555f)}
+.module-card.sage::before{background:linear-gradient(90deg,var(--sage),#6a9a60)}
+.module-card.navy::before{background:linear-gradient(90deg,var(--navy),#3a5a8a)}
+.module-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,0.1);border-color:var(--gold)}
+.module-num{
+  font-size:0.65rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--warm-gray);margin-bottom:0.6rem;
+}
+.module-title {
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.35rem;font-weight:700;
+  color:var(--ink);margin-bottom:0.4rem;line-height:1.2;
+}
+.module-desc{font-size:0.85rem;font-weight:300;color:var(--warm-gray);line-height:1.6;margin-bottom:1.1rem}
+.module-footer{display:flex;align-items:center;justify-content:space-between}
+.module-tags{display:flex;gap:0.4rem;flex-wrap:wrap}
+.tag{
+  font-size:0.7rem;font-weight:500;
+  padding:0.2rem 0.5rem;border-radius:4px;
+  background:rgba(201,168,76,0.12);color:var(--gold);
+}
+.module-arrow{
+  font-size:1.2rem;color:var(--gold);
+  transition:transform 0.2s;
+}
+.module-card:hover .module-arrow{transform:translateX(4px)}
+
+/* ═══ LESSON DETAIL ═══ */
+#lesson-detail{display:none}
+.lesson-back {
+  display:inline-flex;align-items:center;gap:0.4rem;
+  font-size:0.85rem;font-weight:500;
+  color:var(--warm-gray);
+  cursor:pointer;margin-bottom:1.5rem;
+  transition:color 0.2s;
+  background:none;border:none;padding:0;
+}
+.lesson-back:hover{color:var(--gold)}
+.lesson-header{margin-bottom:2rem}
+.lesson-header h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.2rem;font-weight:700;
+  color:var(--ink);margin-bottom:0.5rem;
+}
+.lesson-body{
+  display:grid;grid-template-columns:1fr 340px;gap:2rem;align-items:start;
+}
+.lesson-content{
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-radius:12px;padding:2rem;
+}
+.lesson-content h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.4rem;font-weight:700;
+  color:var(--ink);margin:1.5rem 0 0.6rem;
+}
+.lesson-content h3:first-child{margin-top:0}
+.lesson-content p{font-size:0.9rem;line-height:1.8;color:#3a3028;margin-bottom:0.75rem}
+.lesson-content ul{padding-left:1.25rem;margin-bottom:0.75rem}
+.lesson-content li{font-size:0.9rem;line-height:1.8;color:#3a3028;margin-bottom:0.25rem}
+.lesson-content strong{color:var(--crimson)}
+
+.callout {
+  background:linear-gradient(135deg,rgba(201,168,76,0.08),rgba(201,168,76,0.03));
+  border-left:3px solid var(--gold);
+  border-radius:0 8px 8px 0;
+  padding:1rem 1.25rem;
+  margin:1rem 0;
+}
+.callout p{margin:0;font-style:italic;font-size:0.88rem;color:var(--warm-gray)}
+.callout strong{color:var(--ink);font-style:normal}
+
+.example-box {
+  background:rgba(30,45,74,0.04);
+  border:1px solid rgba(30,45,74,0.12);
+  border-radius:8px;
+  padding:1rem 1.25rem;
+  margin:0.75rem 0;
+  font-family:'Cormorant Garamond',serif;
+  font-size:1rem;color:var(--navy);
+  font-style:italic;
+}
+
+/* ═══ SIDEBAR MINI QUIZ ═══ */
+.sidebar{display:flex;flex-direction:column;gap:1rem}
+.sidebar-card{
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:1.5rem;
+}
+.sidebar-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.1rem;font-weight:700;
+  color:var(--ink);margin-bottom:1rem;
+  display:flex;align-items:center;gap:0.5rem;
+}
+.sidebar-title .icon{font-size:1rem}
+.check-item {
+  display:flex;align-items:center;gap:0.6rem;
+  font-size:0.82rem;color:var(--warm-gray);
+  margin-bottom:0.5rem;
+  cursor:pointer;
+  transition:color 0.2s;
+}
+.check-item:hover{color:var(--ink)}
+.check-item input[type=checkbox]{
+  accent-color:var(--gold);
+  width:14px;height:14px;cursor:pointer;flex-shrink:0;
+}
+.check-item.checked{color:var(--sage);text-decoration:line-through}
+
+/* ═══ GAMES PAGE ═══ */
+.games-intro{
+  text-align:center;
+  padding:2rem 0 2.5rem;
+}
+.games-intro h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.5rem;font-weight:700;
+  color:var(--ink);margin-bottom:0.5rem;
+}
+.games-intro p{font-size:0.95rem;color:var(--warm-gray);font-weight:300}
+.games-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:1.25rem;
+}
+.game-card{
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:1.75rem;
+  text-align:center;
+  cursor:pointer;
+  transition:all 0.2s;
+}
+.game-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,0.1);border-color:var(--gold)}
+.game-icon{font-size:2.5rem;margin-bottom:0.75rem}
+.game-name{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;color:var(--ink);margin-bottom:0.4rem}
+.game-desc{font-size:0.82rem;color:var(--warm-gray);line-height:1.6;margin-bottom:1rem}
+.play-btn {
+  display:inline-block;
+  background:var(--ink);color:var(--gold);
+  font-size:0.8rem;font-weight:600;
+  letter-spacing:0.1em;text-transform:uppercase;
+  padding:0.5rem 1.25rem;border-radius:6px;
+  border:1px solid var(--gold);
+  transition:all 0.2s;
+  cursor:pointer;
+}
+.game-card:hover .play-btn{background:var(--gold);color:var(--ink)}
+
+/* ═══ GAME MODALS ═══ */
+.modal-overlay {
+  display:none;
+  position:fixed;inset:0;z-index:500;
+  background:rgba(26,20,16,0.85);
+  backdrop-filter:blur(4px);
+  align-items:center;justify-content:center;
+}
+.modal-overlay.open{display:flex}
+.modal {
+  background:var(--parchment);
+  border-radius:16px;
+  border:1px solid var(--border);
+  width:min(680px,94vw);
+  max-height:90vh;
+  overflow-y:auto;
+  padding:2.5rem;
+  position:relative;
+  animation:modalIn 0.3s ease;
+}
+@keyframes modalIn{from{opacity:0;transform:translateY(20px) scale(0.97)}to{opacity:1;transform:none}}
+.modal-close {
+  position:absolute;top:1rem;right:1rem;
+  background:none;border:1px solid var(--border);
+  border-radius:50%;width:32px;height:32px;
+  font-size:1rem;cursor:pointer;
+  color:var(--warm-gray);
+  display:flex;align-items:center;justify-content:center;
+  transition:all 0.2s;
+}
+.modal-close:hover{background:var(--crimson);color:#fff;border-color:var(--crimson)}
+.modal h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.8rem;font-weight:700;
+  color:var(--ink);margin-bottom:0.3rem;
+}
+.modal-sub{font-size:0.85rem;color:var(--warm-gray);margin-bottom:1.5rem}
+
+/* ── QUIZ GAME ── */
+.quiz-question {
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.3rem;font-weight:600;
+  color:var(--ink);
+  background:rgba(201,168,76,0.08);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:1.25rem;
+  margin-bottom:1.25rem;
+  line-height:1.4;
+}
+.quiz-options{display:flex;flex-direction:column;gap:0.6rem;margin-bottom:1.25rem}
+.quiz-opt {
+  padding:0.75rem 1rem;
+  border:1px solid var(--border);
+  border-radius:8px;
+  background:var(--card-bg);
+  font-size:0.9rem;
+  cursor:pointer;
+  text-align:left;
+  transition:all 0.15s;
+  color:var(--ink);
+}
+.quiz-opt:hover:not(:disabled){border-color:var(--gold);background:rgba(201,168,76,0.06)}
+.quiz-opt.correct{border-color:var(--sage)!important;background:rgba(74,103,65,0.1)!important;color:var(--sage);font-weight:500}
+.quiz-opt.wrong{border-color:var(--crimson)!important;background:rgba(139,38,53,0.08)!important;color:var(--crimson)}
+.quiz-opt:disabled{cursor:default}
+.quiz-feedback{
+  padding:0.75rem 1rem;
+  border-radius:8px;
+  font-size:0.88rem;
+  margin-bottom:1rem;
+  display:none;
+}
+.quiz-feedback.show{display:block}
+.quiz-feedback.good{background:rgba(74,103,65,0.1);color:var(--sage);border:1px solid rgba(74,103,65,0.2)}
+.quiz-feedback.bad{background:rgba(139,38,53,0.08);color:var(--crimson);border:1px solid rgba(139,38,53,0.15)}
+.quiz-progress{
+  display:flex;align-items:center;gap:1rem;
+  margin-bottom:1.25rem;
+  font-size:0.8rem;color:var(--warm-gray);
+}
+.qp-dots{display:flex;gap:0.3rem}
+.qp-dot{width:8px;height:8px;border-radius:50%;background:rgba(0,0,0,0.1);transition:background 0.3s}
+.qp-dot.done{background:var(--gold)}
+.qp-dot.current{background:var(--crimson)}
+.quiz-btn {
+  background:var(--ink);color:var(--parchment);
+  border:none;border-radius:8px;
+  padding:0.65rem 1.5rem;
+  font-size:0.85rem;font-weight:500;
+  cursor:pointer;
+  transition:background 0.2s;
+}
+.quiz-btn:hover{background:var(--crimson)}
+.quiz-score {
+  text-align:center;
+  padding:1.5rem 0;
+  display:none;
+}
+.score-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:4rem;font-weight:700;
+  color:var(--gold);line-height:1;
+}
+.score-label{font-size:0.9rem;color:var(--warm-gray);margin-bottom:1.25rem}
+.score-msg{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.3rem;font-style:italic;
+  color:var(--ink);margin-bottom:1.5rem;
+}
+
+/* ── SCRAMBLE GAME ── */
+.scramble-word {
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.8rem;font-weight:700;
+  letter-spacing:0.2em;
+  color:var(--navy);
+  text-align:center;
+  padding:1.5rem;
+  background:rgba(30,45,74,0.05);
+  border-radius:12px;
+  border:1px solid rgba(30,45,74,0.12);
+  margin-bottom:0.5rem;
+}
+.scramble-hint{text-align:center;font-size:0.82rem;color:var(--warm-gray);margin-bottom:1.25rem;font-style:italic}
+.scramble-input-row{display:flex;gap:0.5rem;margin-bottom:1rem}
+.scramble-input {
+  flex:1;
+  padding:0.7rem 1rem;
+  border:1px solid var(--border);
+  border-radius:8px;
+  font-size:1rem;font-family:'Outfit',sans-serif;
+  background:var(--card-bg);
+  color:var(--ink);
+  outline:none;
+  transition:border-color 0.2s;
+  text-transform:uppercase;
+  letter-spacing:0.1em;
+}
+.scramble-input:focus{border-color:var(--gold)}
+.scramble-input.correct{border-color:var(--sage);background:rgba(74,103,65,0.06);color:var(--sage)}
+.scramble-input.wrong{border-color:var(--crimson);background:rgba(139,38,53,0.04)}
+.scramble-score-row{display:flex;gap:1rem;margin-top:0.5rem;font-size:0.82rem;color:var(--warm-gray)}
+.s-stat{background:rgba(201,168,76,0.1);border-radius:6px;padding:0.25rem 0.6rem}
+.s-stat strong{color:var(--gold)}
+
+/* ── DRAG & DROP GAME ── */
+.dd-instruction{font-size:0.85rem;color:var(--warm-gray);margin-bottom:1.25rem;line-height:1.6}
+.dd-sentence {
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.2rem;
+  border:1px dashed var(--border);
+  border-radius:8px;
+  padding:1rem 1.25rem;
+  margin-bottom:1rem;
+  background:rgba(201,168,76,0.04);
+  display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem;
+  min-height:55px;
+}
+.dd-word {
+  display:inline-block;
+  padding:0.25rem 0.6rem;
+  border-radius:5px;
+  font-size:0.95rem;
+  cursor:grab;
+  user-select:none;
+  transition:all 0.15s;
+}
+.dd-word.fixed{background:rgba(201,168,76,0.12);color:var(--ink);border:1px solid transparent}
+.dd-word.draggable{
+  background:var(--navy);color:var(--parchment);
+  border:1px solid var(--navy);
+}
+.dd-word.draggable:hover{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.dd-word.dragging{opacity:0.4}
+.dd-drop {
+  display:inline-block;
+  min-width:80px;
+  border-bottom:2px solid var(--gold);
+  padding:0.2rem 0.4rem;
+  border-radius:3px;
+  background:rgba(201,168,76,0.06);
+  font-style:italic;
+  font-size:0.85rem;
+  color:var(--gold);
+  cursor:pointer;
+  transition:background 0.15s;
+  vertical-align:middle;
+}
+.dd-drop.over{background:rgba(201,168,76,0.2)}
+.dd-drop.filled{
+  color:var(--ink);font-style:normal;
+  background:rgba(201,168,76,0.15);
+  border-color:var(--gold);
+}
+.dd-drop.correct-fill{background:rgba(74,103,65,0.15);border-color:var(--sage);color:var(--sage)}
+.dd-drop.wrong-fill{background:rgba(139,38,53,0.1);border-color:var(--crimson);color:var(--crimson)}
+.word-bank {
+  display:flex;flex-wrap:wrap;gap:0.5rem;
+  padding:1rem;
+  background:rgba(0,0,0,0.03);
+  border-radius:8px;
+  border:1px solid var(--border);
+  margin-bottom:1.25rem;
+  min-height:52px;
+}
+.word-bank-label{font-size:0.72rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--warm-gray);margin-bottom:0.6rem;display:block}
+
+/* ═══ GLOSSARY PAGE ═══ */
+.glossary-search-row{
+  display:flex;gap:0.75rem;margin-bottom:1.5rem;
+}
+.glossary-search {
+  flex:1;
+  padding:0.7rem 1rem 0.7rem 2.5rem;
+  border:1px solid var(--border);
+  border-radius:8px;
+  font-size:0.9rem;font-family:'Outfit',sans-serif;
+  background:var(--card-bg);
+  color:var(--ink);outline:none;
+  transition:border-color 0.2s;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%236b6057' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.099zm-5.44 1.398A5.5 5.5 0 1 1 6.3 4.842a5.5 5.5 0 0 1 0 7.9z'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:0.7rem center;
+}
+.glossary-search:focus{border-color:var(--gold)}
+.glossary-list{display:flex;flex-direction:column;gap:0.75rem}
+.glossary-item {
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:1.1rem 1.25rem;
+  display:grid;grid-template-columns:180px 1fr;gap:1rem;align-items:start;
+  transition:border-color 0.2s;
+}
+.glossary-item:hover{border-color:var(--gold)}
+.g-term{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.1rem;font-weight:700;
+  color:var(--crimson);
+}
+.g-pos{font-size:0.7rem;color:var(--warm-gray);font-style:italic;margin-top:0.1rem}
+.g-def{font-size:0.87rem;line-height:1.65;color:#3a3028}
+.g-example{font-size:0.82rem;font-style:italic;color:var(--warm-gray);margin-top:0.3rem}
+
+/* ═══ BOTTOM BUTTONS ═══ */
+.btn {
+  padding:0.6rem 1.4rem;
+  border-radius:8px;
+  font-size:0.85rem;font-weight:500;
+  cursor:pointer;border:none;
+  transition:all 0.2s;
+  font-family:'Outfit',sans-serif;
+}
+.btn-primary{background:var(--ink);color:var(--gold);border:1px solid var(--gold)}
+.btn-primary:hover{background:var(--gold);color:var(--ink)}
+.btn-secondary{background:transparent;color:var(--warm-gray);border:1px solid var(--border)}
+.btn-secondary:hover{border-color:var(--warm-gray);color:var(--ink)}
+
+/* ═══ UTILITY ═══ */
+.section-header{margin-bottom:1.75rem}
+.section-header h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2rem;font-weight:700;color:var(--ink);margin-bottom:0.25rem;
+}
+.section-header p{font-size:0.88rem;color:var(--warm-gray);font-weight:300}
+
+@media(max-width:768px){
+  nav{padding:0 1rem}
+  .hero{padding:3rem 1.25rem 2rem}
+  .nav-tab{padding:0.4rem 0.7rem;font-size:0.7rem}
+  main{padding:1.5rem 1rem}
+  .lesson-body{grid-template-columns:1fr}
+  .glossary-item{grid-template-columns:1fr}
+  .modal{padding:1.5rem}
+  .scramble-word{font-size:2rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Lingua<span>Ed</span></div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('lessons')">📚 Lessons</button>
+    <button class="nav-tab" onclick="showPage('games')">🎮 Games <span class="nav-badge">3</span></button>
+    <button class="nav-tab" onclick="showPage('glossary')">📖 Glossary</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">BSEd English · 2025–2</div>
+    <h1>Master the Art of<br/><em>Language & Literature</em></h1>
+    <p>Interactive lessons and games designed for future English educators. Learn grammar, literary theory, and language teaching — then test yourself with real activities.</p>
+    <div class="hero-pills">
+      <span class="pill">📝 Grammar & Usage</span>
+      <span class="pill">📖 Literary Theory</span>
+      <span class="pill">🗣️ Language Teaching</span>
+      <span class="pill">✍️ Writing Across Genres</span>
+    </div>
+  </div>
+</div>
+
+<!-- XP BAR -->
+<div class="progress-strip">
+  <span>Your Progress</span>
+  <div class="xp-bar-wrap"><div class="xp-bar" id="xpBar"></div></div>
+  <span class="xp-label" id="xpLabel">350 XP</span>
+  <span style="margin-left:auto">🏆 Level 2 — Apprentice Scholar</span>
+</div>
+
+<main>
+
+  <!-- ══════════ LESSONS PAGE ══════════ -->
+  <div id="page-lessons" class="page active">
+    <div id="modules-list">
+      <div class="section-header">
+        <h2>Course Modules</h2>
+        <p>Select a module to begin your lesson. Each module includes readings, examples, and a quick check.</p>
+      </div>
+      <div class="modules-grid">
+
+        <div class="module-card gold" onclick="openLesson('grammar')">
+          <div class="module-num">Module 01</div>
+          <div class="module-title">English Grammar & Usage</div>
+          <div class="module-desc">Deep-dive into parts of speech, sentence structures, tenses, and common grammatical pitfalls future teachers must master.</div>
+          <div class="module-footer">
+            <div class="module-tags"><span class="tag">Grammar</span><span class="tag">Syntax</span></div>
+            <span class="module-arrow">→</span>
+          </div>
+        </div>
+
+        <div class="module-card crimson" onclick="openLesson('literary')">
+          <div class="module-num">Module 02</div>
+          <div class="module-title">Literary Theory & Criticism</div>
+          <div class="module-desc">Explore the major schools of literary thought — Formalism, New Criticism, Structuralism, Postcolonialism, and Feminist theory.</div>
+          <div class="module-footer">
+            <div class="module-tags"><span class="tag">Theory</span><span class="tag">Criticism</span></div>
+            <span class="module-arrow">→</span>
+          </div>
+        </div>
+
+        <div class="module-card sage" onclick="openLesson('teaching')">
+          <div class="module-num">Module 03</div>
+          <div class="module-title">Language Teaching Methods</div>
+          <div class="module-desc">Survey major approaches: GTM, CLT, Task-Based, Direct Method — and learn to choose the right method for your learners.</div>
+          <div class="module-footer">
+            <div class="module-tags"><span class="tag">Pedagogy</span><span class="tag">Methods</span></div>
+            <span class="module-arrow">→</span>
+          </div>
+        </div>
+
+        <div class="module-card navy" onclick="openLesson('writing')">
+          <div class="module-num">Module 04</div>
+          <div class="module-title">Writing Across Genres</div>
+          <div class="module-desc">From expository to creative writing — understand the conventions of each genre and how to teach them effectively in a classroom.</div>
+          <div class="module-footer">
+            <div class="module-tags"><span class="tag">Writing</span><span class="tag">Genres</span></div>
+            <span class="module-arrow">→</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- LESSON DETAIL -->
+    <div id="lesson-detail">
+      <button class="lesson-back" onclick="closeLesson()">← Back to Modules</button>
+      <div class="lesson-header">
+        <h2 id="lesson-title">Lesson Title</h2>
+        <p id="lesson-subtitle" style="color:var(--warm-gray);font-size:0.88rem"></p>
+      </div>
+      <div class="lesson-body">
+        <div class="lesson-content" id="lesson-content"></div>
+        <div class="sidebar">
+          <div class="sidebar-card">
+            <div class="sidebar-title"><span class="icon">✅</span> Learning Checklist</div>
+            <div id="checklist-items"></div>
+          </div>
+          <div class="sidebar-card">
+            <div class="sidebar-title"><span class="icon">💡</span> Key Takeaway</div>
+            <p id="key-takeaway" style="font-size:0.85rem;color:var(--warm-gray);line-height:1.65;font-style:italic"></p>
+          </div>
+          <div class="sidebar-card" style="background:var(--ink);border-color:rgba(201,168,76,0.2)">
+            <div class="sidebar-title" style="color:var(--gold)"><span class="icon">🎮</span> Practice Now</div>
+            <p style="font-size:0.82rem;color:rgba(245,240,232,0.6);line-height:1.6;margin-bottom:1rem">Test your understanding with interactive games.</p>
+            <button class="btn btn-primary" onclick="showPage('games')" style="width:100%;text-align:center">Go to Games →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ GAMES PAGE ══════════ -->
+  <div id="page-games" class="page">
+    <div class="games-intro">
+      <h2>Grammar & Literature Games</h2>
+      <p>Earn XP by playing and mastering each challenge. Test your BSEd English knowledge!</p>
+    </div>
+    <div class="games-grid">
+      <div class="game-card" onclick="openGame('quiz')">
+        <div class="game-icon">🧠</div>
+        <div class="game-name">Grammar Quiz</div>
+        <div class="game-desc">Answer 6 multiple-choice questions covering grammar rules, literary terms, and language teaching concepts.</div>
+        <div class="play-btn">Play Now</div>
+      </div>
+      <div class="game-card" onclick="openGame('scramble')">
+        <div class="game-icon">🔀</div>
+        <div class="game-name">Word Unscramble</div>
+        <div class="game-desc">Unscramble key literary and grammatical terms used in BSEd English. Beat the clock for bonus XP!</div>
+        <div class="play-btn">Play Now</div>
+      </div>
+      <div class="game-card" onclick="openGame('dragdrop')">
+        <div class="game-icon">🧩</div>
+        <div class="game-name">Sentence Builder</div>
+        <div class="game-desc">Drag and drop words to complete grammatically correct and meaningful sentences. Great for syntax practice!</div>
+        <div class="play-btn">Play Now</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ GLOSSARY PAGE ══════════ -->
+  <div id="page-glossary" class="page">
+    <div class="section-header">
+      <h2>Literary & Grammar Glossary</h2>
+      <p>Essential terms every BSEd English student and teacher must know.</p>
+    </div>
+    <div class="glossary-search-row">
+      <input class="glossary-search" id="glossarySearch" type="text" placeholder="Search terms..." oninput="filterGlossary()"/>
+    </div>
+    <div class="glossary-list" id="glossaryList"></div>
+  </div>
+
+</main>
+
+<!-- ══════════ GAME MODALS ══════════ -->
+
+<!-- QUIZ MODAL -->
+<div class="modal-overlay" id="modal-quiz">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('quiz')">✕</button>
+    <h2>🧠 Grammar Quiz</h2>
+    <p class="modal-sub">BSEd English · Multiple Choice · 6 Questions</p>
+    <div id="quiz-body"></div>
+  </div>
+</div>
+
+<!-- SCRAMBLE MODAL -->
+<div class="modal-overlay" id="modal-scramble">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('scramble')">✕</button>
+    <h2>🔀 Word Unscramble</h2>
+    <p class="modal-sub">Literary & Grammar Terms — unscramble as many as you can!</p>
+    <div id="scramble-body"></div>
+  </div>
+</div>
+
+<!-- DRAG & DROP MODAL -->
+<div class="modal-overlay" id="modal-dragdrop">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('dragdrop')">✕</button>
+    <h2>🧩 Sentence Builder</h2>
+    <p class="modal-sub">Drag words from the bank into the correct blanks.</p>
+    <div id="dragdrop-body"></div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════
+//  DATA
+// ═══════════════════════════════════════
+
+const LESSONS = {
+  grammar: {
+    title: 'English Grammar & Usage',
+    subtitle: 'Module 01 · Parts of Speech, Syntax, Tense, and Common Errors',
+    checklist: ['Identify all 8 parts of speech','Understand clause types','Apply correct tense usage','Recognize and correct common errors'],
+    takeaway: '"Grammar is the logic of speech, even as logic is the grammar of reason." — Richard Whately. Mastering grammar empowers you to teach it with confidence and clarity.',
+    html: `
+      <h3>What is Grammar?</h3>
+      <p>Grammar is the system of rules that governs the structure of a language. For an English teacher, grammar knowledge is foundational — it shapes how you explain language to learners at all levels.</p>
+      <div class="callout"><p><strong>Why it matters in teaching:</strong> Research shows that explicit grammar instruction, when balanced with meaningful context, accelerates language acquisition in secondary learners.</p></div>
+
+      <h3>The 8 Parts of Speech</h3>
+      <p>Every word in an English sentence belongs to one of eight categories:</p>
+      <ul>
+        <li><strong>Noun</strong> — names a person, place, thing, or idea (<em>teacher, Manila, freedom</em>)</li>
+        <li><strong>Pronoun</strong> — replaces a noun (<em>she, they, which</em>)</li>
+        <li><strong>Verb</strong> — expresses action or state (<em>run, is, become</em>)</li>
+        <li><strong>Adjective</strong> — modifies a noun (<em>brilliant, tall, three</em>)</li>
+        <li><strong>Adverb</strong> — modifies a verb, adjective, or adverb (<em>quickly, very, here</em>)</li>
+        <li><strong>Preposition</strong> — shows relation (<em>in, on, beside, between</em>)</li>
+        <li><strong>Conjunction</strong> — connects words or clauses (<em>and, but, although</em>)</li>
+        <li><strong>Interjection</strong> — expresses emotion (<em>Oh! Wow! Alas!</em>)</li>
+      </ul>
+
+      <h3>Sentence Structures</h3>
+      <p>English sentences are classified by the number and type of clauses they contain:</p>
+      <ul>
+        <li><strong>Simple:</strong> one independent clause — <em>"She reads."</em></li>
+        <li><strong>Compound:</strong> two independent clauses — <em>"She reads, and he writes."</em></li>
+        <li><strong>Complex:</strong> one independent + one dependent clause — <em>"She reads because she loves stories."</em></li>
+        <li><strong>Compound-Complex:</strong> two independent + at least one dependent clause.</li>
+      </ul>
+
+      <h3>Common Grammatical Errors in Student Writing</h3>
+      <p>As a future teacher, you must be able to identify and explain these frequent errors:</p>
+      <ul>
+        <li><strong>Subject-verb disagreement:</strong> <em>"The group of students are here."</em> → should be <em>is</em></li>
+        <li><strong>Dangling modifier:</strong> <em>"Running down the street, the rain soaked her."</em></li>
+        <li><strong>Comma splice:</strong> joining two independent clauses with only a comma</li>
+        <li><strong>Pronoun-antecedent disagreement:</strong> <em>"Each student must submit their paper."</em> (singular vs. plural)</li>
+      </ul>
+      <div class="example-box">"Between you and I, grammar makes or breaks credibility." — Example of a common error: it should be <em>me</em>, not <em>I</em>.</div>
+    `
+  },
+  literary: {
+    title: 'Literary Theory & Criticism',
+    subtitle: 'Module 02 · Schools of Thought, Key Concepts, and Application',
+    checklist: ['Define Formalism & New Criticism','Explain Structuralism','Understand Postcolonial Theory','Apply Feminist Criticism to a text'],
+    takeaway: 'Literary theory gives teachers lenses to read texts more deeply and teach students to think critically — not just about stories, but about power, language, and identity.',
+    html: `
+      <h3>Why Literary Theory?</h3>
+      <p>Literary theory provides systematic frameworks for reading and interpreting texts. Rather than looking for a single "correct" meaning, theory opens multiple valid perspectives.</p>
+      <div class="callout"><p><strong>For teachers:</strong> Teaching theory to high school students develops critical thinking, empathy, and an awareness of how culture shapes meaning.</p></div>
+
+      <h3>Formalism & New Criticism</h3>
+      <p>These schools focus on <strong>the text itself</strong> — its internal structure, imagery, irony, and paradox — without reference to the author's biography or historical context.</p>
+      <p>Key concept: <strong>Close Reading</strong> — the careful, sustained analysis of a passage's language, form, and structure.</p>
+      <div class="example-box">Apply it: Analyze the use of light and dark imagery in "The Road Not Taken" without referencing Frost's biography.</div>
+
+      <h3>Structuralism</h3>
+      <p>Structuralists (Saussure, Barthes, Lévi-Strauss) argue that texts are systems of signs. Meaning arises not from individual words but from <strong>relationships and oppositions</strong> within a system.</p>
+      <ul>
+        <li>Signifier (sound/image) vs. Signified (concept)</li>
+        <li>Binary oppositions: good/evil, light/dark, civilized/savage</li>
+        <li>Narrative functions (Propp's morphology)</li>
+      </ul>
+
+      <h3>Postcolonial Theory</h3>
+      <p>Theorists like Frantz Fanon, Edward Said, and Homi Bhabha examine how <strong>colonialism and empire</strong> shape literature, identity, and representation.</p>
+      <p>Key concepts: <strong>Orientalism</strong> (the West's constructed image of the East), <strong>the Other</strong>, and <strong>hybridity</strong>.</p>
+      <div class="callout"><p><strong>Philippine context:</strong> Postcolonial theory is especially relevant for Philippine literature in English — examining the legacy of Spanish and American colonial rule.</p></div>
+
+      <h3>Feminist Literary Criticism</h3>
+      <p>Feminist critics examine how texts <strong>represent gender</strong>, challenge patriarchal norms, and recover silenced women's voices in the literary canon.</p>
+    `
+  },
+  teaching: {
+    title: 'Language Teaching Methods',
+    subtitle: 'Module 03 · Major Approaches to Teaching English',
+    checklist: ['Describe the Grammar-Translation Method','Explain Communicative Language Teaching','Understand Task-Based Language Teaching','Compare methods for different learner needs'],
+    takeaway: 'No single method is perfect. Effective teachers borrow from multiple approaches — being responsive to their students\' needs, contexts, and learning goals.',
+    html: `
+      <h3>The Grammar-Translation Method (GTM)</h3>
+      <p>One of the oldest methods, GTM focuses on <strong>translating texts</strong> and studying grammar rules explicitly. It dominated 19th-century language classrooms.</p>
+      <ul>
+        <li><strong>Strengths:</strong> Strong reading comprehension, clear grammar rules</li>
+        <li><strong>Weaknesses:</strong> Weak in speaking/listening; little real communication</li>
+      </ul>
+      <div class="example-box">Activity: Translate a passage from Filipino to English, identifying parts of speech in each version.</div>
+
+      <h3>The Direct Method</h3>
+      <p>Developed as a reaction to GTM, the Direct Method mandates that <strong>only the target language</strong> be used in the classroom. No translation is permitted.</p>
+      <p>Teachers use pictures, objects, and demonstrations to convey meaning.</p>
+
+      <h3>Communicative Language Teaching (CLT)</h3>
+      <p>CLT shifted the goal of language learning from <em>accuracy</em> to <strong>communicative competence</strong> — the ability to use language appropriately in real contexts.</p>
+      <ul>
+        <li>Focus on <strong>meaning and fluency</strong> over form</li>
+        <li>Activities: role plays, debates, authentic materials</li>
+        <li>Error correction is indirect and context-sensitive</li>
+      </ul>
+      <div class="callout"><p><strong>DepEd connection:</strong> The current K–12 curriculum is heavily influenced by CLT principles. Future teachers must understand its classroom applications.</p></div>
+
+      <h3>Task-Based Language Teaching (TBLT)</h3>
+      <p>TBLT organizes instruction around <strong>tasks</strong> — activities that require learners to use language to achieve a real-world goal (e.g., planning a trip, writing a letter, solving a problem).</p>
+      <ul>
+        <li>Pre-task → Task → Post-task (language focus)</li>
+        <li>Grammar is taught in the context of a task</li>
+        <li>Promotes authentic, purposeful language use</li>
+      </ul>
+    `
+  },
+  writing: {
+    title: 'Writing Across Genres',
+    subtitle: 'Module 04 · Expository, Narrative, Descriptive, Persuasive, and Creative Writing',
+    checklist: ['Identify conventions of each writing genre','Apply the writing process (prewriting → revision)','Distinguish expository from persuasive writing','Plan a genre-writing lesson for secondary learners'],
+    takeaway: 'Genre awareness is one of the most powerful tools a writing teacher can give students. When learners understand why a text is structured the way it is, they can make purposeful choices in their own writing.',
+    html: `
+      <h3>The Four Traditional Modes</h3>
+      <p>Secondary English classrooms commonly organize writing instruction around four modes, each with distinct purposes and conventions:</p>
+      <ul>
+        <li><strong>Expository</strong> — explains, informs, clarifies. Thesis-driven. No personal opinion. (<em>Research papers, textbook entries</em>)</li>
+        <li><strong>Descriptive</strong> — paints a picture using sensory detail. (<em>Travel writing, character sketches</em>)</li>
+        <li><strong>Narrative</strong> — tells a story with plot, character, and conflict. (<em>Personal essays, short stories</em>)</li>
+        <li><strong>Persuasive / Argumentative</strong> — argues a position with evidence and reasoning. (<em>Editorials, position papers</em>)</li>
+      </ul>
+      <div class="callout"><p><strong>K–12 note:</strong> The Senior High School curriculum requires students to write across all four modes — making genre knowledge essential for your future teaching.</p></div>
+
+      <h3>The Writing Process</h3>
+      <p>Effective writing instruction models the <strong>recursive process</strong> all writers follow:</p>
+      <ul>
+        <li><strong>Prewriting</strong> — brainstorming, clustering, freewriting, outlining</li>
+        <li><strong>Drafting</strong> — getting ideas on paper without self-censorship</li>
+        <li><strong>Revising</strong> — reorganizing, adding, deleting at the <em>content</em> level</li>
+        <li><strong>Editing</strong> — correcting grammar, punctuation, spelling</li>
+        <li><strong>Publishing / Sharing</strong> — authentic audience, real purpose</li>
+      </ul>
+
+      <h3>Teaching Genre in the Classroom</h3>
+      <p>The Genre-Based Approach (GBA) teaches writing through four stages:</p>
+      <ol style="padding-left:1.25rem;margin-bottom:0.75rem">
+        <li style="font-size:0.9rem;margin-bottom:0.4rem;color:#3a3028"><strong>Building the field</strong> — developing content knowledge</li>
+        <li style="font-size:0.9rem;margin-bottom:0.4rem;color:#3a3028"><strong>Modeling the genre</strong> — analyzing mentor texts</li>
+        <li style="font-size:0.9rem;margin-bottom:0.4rem;color:#3a3028"><strong>Joint construction</strong> — writing together as a class</li>
+        <li style="font-size:0.9rem;margin-bottom:0.4rem;color:#3a3028"><strong>Independent construction</strong> — students write on their own</li>
+      </ol>
+      <div class="example-box">Lesson idea: Share 3 sample persuasive essays, have students identify claim, evidence, and call-to-action, then co-write one as a class before assigning individual essays.</div>
+    `
+  }
+};
+
+// ── Quiz Data ──
+const QUIZ_QUESTIONS = [
+  {
+    q: "Which sentence contains a dangling modifier?",
+    opts: [
+      "Running to class, Maria dropped her notebook.",
+      "Running to class, the bell suddenly rang.",
+      "After running to class, she caught her breath.",
+      "She was running late to her English class."
+    ],
+    ans: 1,
+    expl: "In option B, 'the bell rang' cannot be 'running to class' — the subject performing the action is missing or misplaced."
+  },
+  {
+    q: "Which literary theory focuses primarily on the text itself, ignoring the author's biography?",
+    opts: ["Psychoanalytic Criticism","New Criticism / Formalism","Postcolonial Theory","Reader-Response Theory"],
+    ans: 1,
+    expl: "New Criticism / Formalism focuses on close reading of the text alone — its imagery, irony, and structure — without external context."
+  },
+  {
+    q: "In Communicative Language Teaching (CLT), the primary goal is:",
+    opts: ["Mastery of grammar rules","Accurate translation of texts","Communicative competence","Memorization of vocabulary"],
+    ans: 2,
+    expl: "CLT shifts focus from grammatical accuracy to communicative competence — the ability to use language appropriately in real-world contexts."
+  },
+  {
+    q: "Which of the following is an example of a COMPOUND sentence?",
+    opts: [
+      "She studied hard for the exam.",
+      "Although she was tired, she finished the essay.",
+      "She studied hard, and she passed the exam.",
+      "She studied hard because the exam was difficult."
+    ],
+    ans: 2,
+    expl: "Option C has two independent clauses joined by the coordinating conjunction 'and' — the hallmark of a compound sentence."
+  },
+  {
+    q: "Edward Said's concept of 'Orientalism' belongs to which school of literary theory?",
+    opts: ["Structuralism","Feminist Criticism","Postcolonial Theory","Marxist Criticism"],
+    ans: 2,
+    expl: "Said's Orientalism (1978) is a foundational postcolonial text, examining how Western discourse constructed a distorted image of the East."
+  },
+  {
+    q: "In Task-Based Language Teaching (TBLT), grammar is best described as:",
+    opts: [
+      "The starting point of every lesson",
+      "Taught in isolation through drills",
+      "Addressed in the context of completing a meaningful task",
+      "Completely avoided to prioritize fluency"
+    ],
+    ans: 2,
+    expl: "TBLT teaches language form (grammar) in the context of a task's post-task phase — making it meaningful and purpose-driven."
+  }
+];
+
+// ── Scramble Data ──
+const SCRAMBLE_WORDS = [
+  { word: 'SYNTAX', hint: 'The arrangement of words in a sentence' },
+  { word: 'SIMILE', hint: 'A comparison using "like" or "as"' },
+  { word: 'DICTION', hint: 'Word choice in writing or speech' },
+  { word: 'METAPHOR', hint: 'A direct comparison without "like" or "as"' },
+  { word: 'RHETORIC', hint: 'The art of effective or persuasive speaking/writing' },
+  { word: 'GENRE', hint: 'A category of literary composition' },
+  { word: 'IRONY', hint: 'Expression of meaning through opposite words' },
+  { word: 'CLAUSE', hint: 'A group of words containing a subject and verb' },
+];
+
+// ── Drag & Drop Data ──
+const DD_SENTENCES = [
+  {
+    parts: ['The teacher', null, 'a grammar lesson', 'to her students', '.'],
+    blanks: [1],
+    bank: ['explained','confused','borrowed','ignored'],
+    answers: ['explained']
+  },
+  {
+    parts: ['Literary', null, 'help readers interpret texts from', null, 'perspectives', '.'],
+    blanks: [1, 3],
+    bank: ['theories','multiple','single','games'],
+    answers: ['theories','multiple']
+  },
+  {
+    parts: ['A', null, 'sentence contains two independent clauses joined by a', null, '.'],
+    blanks: [1, 3],
+    bank: ['compound','conjunction','complex','period'],
+    answers: ['compound','conjunction']
+  }
+];
+
+// ── Glossary Data ──
+const GLOSSARY_TERMS = [
+  { term:'Alliteration', pos:'n. (literary device)', def:'Repetition of the same initial consonant sound in closely connected words.', ex:'e.g., "Peter Piper picked a peck of pickled peppers."'},
+  { term:'Antagonist', pos:'n. (narrative)', def:'The character or force that opposes the protagonist in a story.', ex:'e.g., Iago in Othello; the whale in Moby-Dick.'},
+  { term:'Clause', pos:'n. (grammar)', def:'A group of words containing a subject and a predicate. May be independent (can stand alone) or dependent.', ex:'e.g., "although she was tired" is a dependent clause.'},
+  { term:'Connotation', pos:'n. (semantics)', def:'The emotional or cultural associations carried by a word, beyond its literal dictionary meaning.', ex:'e.g., "home" connotes warmth; "house" is more neutral.'},
+  { term:'Diction', pos:'n. (rhetoric)', def:'The choice and use of words in writing or speech, reflecting register, tone, and style.', ex:'e.g., formal diction vs. colloquial diction.'},
+  { term:'Exposition', pos:'n. (narrative / writing)', def:'The introductory section of a narrative that establishes setting, characters, and background; also a mode of writing that explains.', ex:''},
+  { term:'Foil', pos:'n. (literary device)', def:'A character who contrasts with another (usually the protagonist) to highlight particular qualities.', ex:'e.g., Laertes is a foil to Hamlet.'},
+  { term:'Hyperbole', pos:'n. (literary device)', def:'Deliberate, extreme exaggeration used for emphasis or comic effect.', ex:'e.g., "I\'ve told you a million times!"'},
+  { term:'Irony', pos:'n. (literary device)', def:'A figure of speech in which the intended meaning is opposite to the literal meaning; or a situation with an unexpected, contrary outcome.', ex:'Verbal, situational, and dramatic irony.'},
+  { term:'Motif', pos:'n. (literary analysis)', def:'A recurring element — image, symbol, phrase, or idea — that has symbolic significance in a literary work.', ex:'e.g., the green light in The Great Gatsby.'},
+  { term:'Parallelism', pos:'n. (grammar / rhetoric)', def:'The use of similar grammatical structures in a series of words, phrases, or clauses for clarity and balance.', ex:'e.g., "I came, I saw, I conquered."'},
+  { term:'Syntax', pos:'n. (grammar)', def:'The set of rules governing the arrangement of words and phrases to create well-formed sentences in a language.', ex:''},
+  { term:'Theme', pos:'n. (literary analysis)', def:'The central insight or message of a literary work — a broad statement about human experience.', ex:'e.g., the theme of ambition in Macbeth.'},
+  { term:'Tone', pos:'n. (writing / rhetoric)', def:'The author\'s attitude toward the subject or audience, conveyed through word choice and style.', ex:'e.g., ironic, somber, celebratory.'},
+];
+
+// ═══════════════════════════════════════
+//  PAGE NAVIGATION
+// ═══════════════════════════════════════
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(t => {
+    if (t.textContent.toLowerCase().includes(id.slice(0,3))) t.classList.add('active');
+  });
+  // Always pick first tab text match
+  const tabs = document.querySelectorAll('.nav-tab');
+  tabs.forEach(t => t.classList.remove('active'));
+  const idx = {lessons:0, games:1, glossary:2}[id];
+  tabs[idx].classList.add('active');
+}
+
+// ═══════════════════════════════════════
+//  LESSONS
+// ═══════════════════════════════════════
+function openLesson(key) {
+  const L = LESSONS[key];
+  document.getElementById('modules-list').style.display = 'none';
+  const detail = document.getElementById('lesson-detail');
+  detail.style.display = 'block';
+  document.getElementById('lesson-title').textContent = L.title;
+  document.getElementById('lesson-subtitle').textContent = L.subtitle;
+  document.getElementById('lesson-content').innerHTML = L.html;
+  document.getElementById('key-takeaway').textContent = L.takeaway;
+  const cl = document.getElementById('checklist-items');
+  cl.innerHTML = L.checklist.map((item,i) =>
+    `<label class="check-item" id="ci${i}"><input type="checkbox" onchange="toggleCheck(${i})"> ${item}</label>`
+  ).join('');
+  addXP(20);
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function closeLesson() {
+  document.getElementById('modules-list').style.display = 'block';
+  document.getElementById('lesson-detail').style.display = 'none';
+}
+function toggleCheck(i) {
+  const el = document.getElementById('ci' + i);
+  el.classList.toggle('checked');
+  addXP(5);
+}
+
+// ═══════════════════════════════════════
+//  XP SYSTEM
+// ═══════════════════════════════════════
+let xp = 350;
+function addXP(pts) {
+  xp += pts;
+  const pct = Math.min((xp % 500) / 500 * 100, 100);
+  document.getElementById('xpBar').style.width = pct + '%';
+  document.getElementById('xpLabel').textContent = xp + ' XP';
+}
+
+// ═══════════════════════════════════════
+//  GAME MODAL
+// ═══════════════════════════════════════
+function openGame(type) {
+  closeAllModals();
+  document.getElementById('modal-' + type).classList.add('open');
+  if (type === 'quiz') initQuiz();
+  if (type === 'scramble') initScramble();
+  if (type === 'dragdrop') initDragDrop();
+}
+function closeModal(type) {
+  document.getElementById('modal-' + type).classList.remove('open');
+}
+function closeAllModals() {
+  document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('open'));
+}
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); });
+});
+
+// ═══════════════════════════════════════
+//  QUIZ GAME
+// ═══════════════════════════════════════
+let qIdx = 0, qScore = 0, qAnswered = false;
+function initQuiz() {
+  qIdx = 0; qScore = 0; qAnswered = false;
+  renderQuiz();
+}
+function renderQuiz() {
+  const q = QUIZ_QUESTIONS[qIdx];
+  const dots = QUIZ_QUESTIONS.map((_,i) =>
+    `<div class="qp-dot ${i < qIdx ? 'done' : i === qIdx ? 'current' : ''}"></div>`
+  ).join('');
+  document.getElementById('quiz-body').innerHTML = `
+    <div class="quiz-progress">
+      <div class="qp-dots">${dots}</div>
+      <span>Question ${qIdx+1} of ${QUIZ_QUESTIONS.length}</span>
+    </div>
+    <div class="quiz-question">${q.q}</div>
+    <div class="quiz-options">
+      ${q.opts.map((o,i) => `<button class="quiz-opt" id="qo${i}" onclick="answerQuiz(${i})">${o}</button>`).join('')}
+    </div>
+    <div class="quiz-feedback" id="quiz-feedback"></div>
+    <button class="quiz-btn" id="quiz-next" onclick="nextQuestion()" style="display:none">
+      ${qIdx < QUIZ_QUESTIONS.length-1 ? 'Next Question →' : 'See Results'}
+    </button>
+    <div class="quiz-score" id="quiz-score"></div>
+  `;
+  qAnswered = false;
+}
+function answerQuiz(i) {
+  if (qAnswered) return;
+  qAnswered = true;
+  const q = QUIZ_QUESTIONS[qIdx];
+  const fb = document.getElementById('quiz-feedback');
+  document.querySelectorAll('.quiz-opt').forEach((el,j) => {
+    el.disabled = true;
+    if (j === q.ans) el.classList.add('correct');
+    if (j === i && i !== q.ans) el.classList.add('wrong');
+  });
+  if (i === q.ans) {
+    qScore++;
+    fb.className = 'quiz-feedback good show';
+    fb.textContent = '✓ Correct! ' + q.expl;
+    addXP(15);
+  } else {
+    fb.className = 'quiz-feedback bad show';
+    fb.textContent = '✗ Not quite. ' + q.expl;
+  }
+  document.getElementById('quiz-next').style.display = 'inline-block';
+}
+function nextQuestion() {
+  qIdx++;
+  if (qIdx >= QUIZ_QUESTIONS.length) {
+    showQuizScore();
+  } else {
+    renderQuiz();
+  }
+}
+function showQuizScore() {
+  const pct = Math.round(qScore / QUIZ_QUESTIONS.length * 100);
+  const msgs = ['Keep studying — you\'ll get there!','Good effort! Review the lessons again.','Well done, Scholar!','Excellent work! You\'re exam-ready.','Perfect score! Outstanding!'];
+  const msg = pct < 40 ? msgs[0] : pct < 60 ? msgs[1] : pct < 80 ? msgs[2] : pct < 100 ? msgs[3] : msgs[4];
+  document.getElementById('quiz-body').innerHTML = `
+    <div class="quiz-score" style="display:block">
+      <div class="score-num">${qScore}/${QUIZ_QUESTIONS.length}</div>
+      <div class="score-label">${pct}% Correct</div>
+      <div class="score-msg">${msg}</div>
+      <button class="quiz-btn" onclick="initQuiz()">Play Again</button>
+    </div>
+  `;
+  addXP(pct);
+}
+
+// ═══════════════════════════════════════
+//  SCRAMBLE GAME
+// ═══════════════════════════════════════
+let sIdx = 0, sCorrect = 0, sAttempts = 0;
+function scrambleWord(w) {
+  let a = w.split('');
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i+1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a.join('') === w ? scrambleWord(w) : a.join('');
+}
+function initScramble() {
+  sIdx = 0; sCorrect = 0; sAttempts = 0;
+  renderScramble();
+}
+function renderScramble() {
+  if (sIdx >= SCRAMBLE_WORDS.length) {
+    document.getElementById('scramble-body').innerHTML = `
+      <div style="text-align:center;padding:2rem 0">
+        <div style="font-size:3rem;margin-bottom:0.5rem">🎉</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--ink);">${sCorrect}/${SCRAMBLE_WORDS.length}</div>
+        <div style="color:var(--warm-gray);font-size:0.9rem;margin-bottom:1.5rem">Words unscrambled correctly</div>
+        <button class="btn btn-primary" onclick="initScramble()">Play Again</button>
+      </div>`;
+    addXP(sCorrect * 10);
+    return;
+  }
+  const w = SCRAMBLE_WORDS[sIdx];
+  const scrambled = scrambleWord(w.word);
+  document.getElementById('scramble-body').innerHTML = `
+    <div style="text-align:center;margin-bottom:0.5rem;font-size:0.8rem;color:var(--warm-gray);">
+      Word ${sIdx+1} of ${SCRAMBLE_WORDS.length}
+    </div>
+    <div class="scramble-word" id="sw-display">${scrambled}</div>
+    <div class="scramble-hint">💡 ${w.hint}</div>
+    <div class="scramble-input-row">
+      <input class="scramble-input" id="scramble-ans" type="text" placeholder="Type your answer..." maxlength="${w.word.length}"
+        onkeydown="if(event.key==='Enter') checkScramble()">
+      <button class="btn btn-primary" onclick="checkScramble()">Check</button>
+    </div>
+    <div id="scramble-fb" style="font-size:0.85rem;min-height:24px;text-align:center;margin-bottom:0.75rem"></div>
+    <div class="scramble-score-row">
+      <span class="s-stat">✅ Correct: <strong>${sCorrect}</strong></span>
+      <span class="s-stat">📝 Attempts: <strong>${sAttempts}</strong></span>
+      <button class="btn btn-secondary" style="margin-left:auto;font-size:0.78rem;padding:0.3rem 0.8rem" onclick="skipScramble()">Skip →</button>
+    </div>
+  `;
+  document.getElementById('scramble-ans').focus();
+}
+function checkScramble() {
+  const inp = document.getElementById('scramble-ans');
+  const val = inp.value.trim().toUpperCase();
+  const correct = SCRAMBLE_WORDS[sIdx].word;
+  sAttempts++;
+  if (val === correct) {
+    inp.classList.add('correct');
+    document.getElementById('scramble-fb').innerHTML = `<span style="color:var(--sage)">✓ Correct! The word is <strong>${correct}</strong></span>`;
+    sCorrect++;
+    addXP(10);
+    setTimeout(() => { sIdx++; renderScramble(); }, 1200);
+  } else {
+    inp.classList.add('wrong');
+    document.getElementById('scramble-fb').innerHTML = `<span style="color:var(--crimson)">✗ Not quite — try again!</span>`;
+    setTimeout(() => { inp.classList.remove('wrong'); inp.value = ''; }, 800);
+  }
+}
+function skipScramble() {
+  sIdx++;
+  renderScramble();
+}
+
+// ═══════════════════════════════════════
+//  DRAG & DROP GAME
+// ═══════════════════════════════════════
+let ddIndex = 0, ddScore = 0;
+let dragging = null;
+function initDragDrop() {
+  ddIndex = 0; ddScore = 0;
+  renderDD();
+}
+function renderDD() {
+  if (ddIndex >= DD_SENTENCES.length) {
+    document.getElementById('dragdrop-body').innerHTML = `
+      <div style="text-align:center;padding:2rem 0">
+        <div style="font-size:3rem;margin-bottom:0.5rem">🧩</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--ink);">${ddScore}/${DD_SENTENCES.reduce((a,s)=>a+s.blanks.length,0)} blanks filled correctly</div>
+        <div style="color:var(--warm-gray);font-size:0.9rem;margin-bottom:1.5rem">Sentence Builder complete!</div>
+        <button class="btn btn-primary" onclick="initDragDrop()">Play Again</button>
+      </div>`;
+    addXP(ddScore * 15);
+    return;
+  }
+  const s = DD_SENTENCES[ddIndex];
+  // Build sentence HTML
+  let sentHTML = '';
+  let blankCount = 0;
+  s.parts.forEach((p, i) => {
+    if (p === null) {
+      sentHTML += `<span class="dd-drop" id="drop${blankCount}" data-blank="${blankCount}"
+        ondragover="event.preventDefault();this.classList.add('over')"
+        ondragleave="this.classList.remove('over')"
+        ondrop="dropWord(event,${blankCount})"
+        onclick="unplaceWord(${blankCount})"
+      >drop here</span>`;
+      blankCount++;
+    } else {
+      sentHTML += `<span class="dd-word fixed">${p}</span>`;
+    }
+  });
+  // Build bank HTML (shuffle)
+  const bankWords = [...s.bank].sort(() => Math.random()-0.5);
+  const bankHTML = bankWords.map(w =>
+    `<span class="dd-word draggable" draggable="true" id="bw-${w}"
+      ondragstart="dragStart(event,'${w}')"
+      ondragend="this.classList.remove('dragging')"
+    >${w}</span>`
+  ).join('');
+
+  document.getElementById('dragdrop-body').innerHTML = `
+    <div class="dd-instruction">Drag words from the <strong>Word Bank</strong> below into the blank spaces in the sentence. Click a filled blank to return the word.</div>
+    <div style="font-size:0.78rem;color:var(--warm-gray);margin-bottom:0.75rem">Sentence ${ddIndex+1} of ${DD_SENTENCES.length}</div>
+    <div class="dd-sentence">${sentHTML}</div>
+    <span class="word-bank-label">Word Bank</span>
+    <div class="word-bank" id="word-bank">${bankHTML}</div>
+    <div style="display:flex;gap:0.75rem;align-items:center">
+      <button class="btn btn-primary" onclick="checkDD()">Check Sentence</button>
+      <button class="btn btn-secondary" onclick="resetDD()">Reset</button>
+      <span style="font-size:0.82rem;color:var(--warm-gray);margin-left:auto">Score: <strong style="color:var(--gold)">${ddScore}</strong></span>
+    </div>
+    <div id="dd-feedback" style="margin-top:0.75rem;font-size:0.85rem;min-height:20px"></div>
+  `;
+  // Store current state
+  window._ddState = { placed: Array(blankCount).fill(null), s };
+}
+function dragStart(e, word) {
+  dragging = word;
+  e.target.classList.add('dragging');
+  e.dataTransfer.setData('text/plain', word);
+}
+function dropWord(e, blankIdx) {
+  e.preventDefault();
+  const drop = document.getElementById('drop' + blankIdx);
+  drop.classList.remove('over');
+  const word = dragging;
+  if (!word) return;
+  // If blank already has a word, return it to bank
+  if (window._ddState.placed[blankIdx]) {
+    returnToBankWord(window._ddState.placed[blankIdx]);
+  }
+  window._ddState.placed[blankIdx] = word;
+  drop.textContent = word;
+  drop.classList.add('filled');
+  // Remove from bank
+  const bw = document.getElementById('bw-' + word);
+  if (bw) bw.style.display = 'none';
+  dragging = null;
+}
+function unplaceWord(blankIdx) {
+  const word = window._ddState.placed[blankIdx];
+  if (!word) return;
+  window._ddState.placed[blankIdx] = null;
+  const drop = document.getElementById('drop' + blankIdx);
+  drop.textContent = 'drop here';
+  drop.classList.remove('filled','correct-fill','wrong-fill');
+  returnToBankWord(word);
+}
+function returnToBankWord(word) {
+  const bw = document.getElementById('bw-' + word);
+  if (bw) bw.style.display = '';
+}
+function checkDD() {
+  const s = window._ddState.s;
+  let allFilled = true;
+  s.blanks.forEach((_, i) => {
+    if (!window._ddState.placed[i]) allFilled = false;
+  });
+  if (!allFilled) {
+    document.getElementById('dd-feedback').innerHTML = `<span style="color:var(--crimson)">Please fill all blanks before checking.</span>`;
+    return;
+  }
+  let correct = 0;
+  s.blanks.forEach((_, i) => {
+    const drop = document.getElementById('drop' + i);
+    if (window._ddState.placed[i] === s.answers[i]) {
+      drop.classList.add('correct-fill'); correct++;
+    } else {
+      drop.classList.remove('filled'); drop.classList.add('wrong-fill');
+    }
+  });
+  ddScore += correct;
+  if (correct === s.blanks.length) {
+    document.getElementById('dd-feedback').innerHTML = `<span style="color:var(--sage)">✓ Perfect! All blanks are correct.</span>`;
+    addXP(20);
+    setTimeout(() => { ddIndex++; renderDD(); }, 1500);
+  } else {
+    document.getElementById('dd-feedback').innerHTML = `<span style="color:var(--crimson)">✗ ${correct}/${s.blanks.length} correct. Highlighted in red — try again!</span>`;
+  }
+}
+function resetDD() { renderDD(); }
+
+// ═══════════════════════════════════════
+//  GLOSSARY
+// ═══════════════════════════════════════
+function renderGlossary(filter) {
+  const list = document.getElementById('glossaryList');
+  const terms = GLOSSARY_TERMS.filter(t =>
+    !filter || t.term.toLowerCase().includes(filter) || t.def.toLowerCase().includes(filter)
+  );
+  if (!terms.length) {
+    list.innerHTML = `<div style="text-align:center;padding:2rem;color:var(--warm-gray);font-style:italic">No terms found.</div>`;
+    return;
+  }
+  list.innerHTML = terms.map(t => `
+    <div class="glossary-item">
+      <div>
+        <div class="g-term">${t.term}</div>
+        <div class="g-pos">${t.pos}</div>
+      </div>
+      <div>
+        <div class="g-def">${t.def}</div>
+        ${t.ex ? `<div class="g-example">${t.ex}</div>` : ''}
+      </div>
+    </div>
+  `).join('');
+}
+function filterGlossary() {
+  const val = document.getElementById('glossarySearch').value.toLowerCase();
+  renderGlossary(val);
+}
+renderGlossary();
+</script>
+</body>
+</html>
